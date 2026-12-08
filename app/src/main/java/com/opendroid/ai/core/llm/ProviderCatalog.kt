@@ -36,6 +36,7 @@ object ProviderCatalog {
         ProviderSpec("DeepSeek", "deepseek-chat"),
         ProviderSpec("Copilot API", "gpt-4o"),
         ProviderSpec("Opencode-Go", "beam-free"),
+        ProviderSpec("AI/ML API", "openai/gpt-4o-mini"),
         ProviderSpec("Custom OpenAI Compatible", "custom-model"),
         ProviderSpec("Ollama", "llama3"),
         ProviderSpec(ON_DEVICE, "gemma-4-on-device"),
@@ -74,6 +75,7 @@ object ProviderCatalog {
         "Cohere",
         "DeepSeek",
         "Opencode-Go",
+        "AI/ML API",
         "Custom OpenAI Compatible" -> true
         else -> false
     }

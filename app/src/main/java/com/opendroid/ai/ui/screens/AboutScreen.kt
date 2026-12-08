@@ -253,7 +253,7 @@ fun AboutScreen(
                         val providers = listOf(
                             "Google Gemini", "OpenAI (GPT-4o, etc.)", "Anthropic Claude",
                             "Groq", "Mistral AI", "OpenRouter", "Together AI",
-                            "Cohere", "DeepSeek", "Copilot API", "Opencode-Go", "Ollama (Local)"
+                            "Cohere", "DeepSeek", "Copilot API", "Opencode-Go", "AI/ML API", "Ollama (Local)"
                         )
                         providers.forEach { provider ->
                             Row(

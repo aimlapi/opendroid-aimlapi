@@ -132,6 +132,29 @@ class ModelListParsersTest {
     }
 
     @Test
+    fun `ai ml api lists only openai chat-completions entries`() {
+        val json = JSONObject(
+            """
+            {"object":"list","data":[
+              {"id":"vendor/chat-model","type":"openai/chat-completions",
+               "info":{"name":"Chat Model","contextLength":128000}},
+              {"id":"vendor/image-model","type":"openai/image-generations","info":{"name":"Image"}},
+              {"id":"vendor/claude-shaped","type":"anthropic/messages","info":{"name":"Claude Shaped"}},
+              {"id":"vendor/video-model","type":"internal/video-generations/submit"},
+              {"id":"vendor/untyped-model"}
+            ]}
+            """.trimIndent()
+        )
+
+        val models = ModelListParsers.aimlApi(json, "AI/ML API")
+
+        assertEquals(listOf("vendor/chat-model"), models.map { it.id })
+        assertEquals("Chat Model", models.single().displayName)
+        assertEquals(128000, models.single().contextWindow)
+        assertTrue(ModelListParsers.aimlApi(JSONObject("""{"unexpected":true}"""), "AI/ML API").isEmpty())
+    }
+
+    @Test
     fun `ollama lists whatever the server has installed`() {
         val json = JSONObject("""{"models":[{"name":"llama9:latest"},{"name":"mistral:7b"}]}""")
 

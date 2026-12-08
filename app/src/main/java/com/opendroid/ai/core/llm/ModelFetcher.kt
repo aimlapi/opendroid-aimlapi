@@ -2,6 +2,7 @@ package com.opendroid.ai.core.llm
 
 import android.util.Log
 import com.opendroid.ai.core.llm.OnDeviceModelRegistry
+import com.opendroid.ai.core.llm.providers.AimlApiProtocol
 import com.opendroid.ai.core.llm.providers.OpencodeGoProtocol
 import com.opendroid.ai.core.util.UrlUtils
 import com.opendroid.ai.data.repository.SettingsRepository
@@ -134,6 +135,15 @@ class ModelFetcher @Inject constructor(
                         headers = apiKey?.let { mapOf("Authorization" to "Bearer $it") } ?: emptyMap()
                     )
                     ModelFetchOutcome.Success(ModelListParsers.openRouter(page, provider))
+                }
+
+                "AI/ML API" -> {
+                    // The catalog is public; the key is sent only to the fixed host.
+                    val page = getJson(
+                        url = AimlApiProtocol.MODELS_URL,
+                        headers = apiKey?.let { mapOf("Authorization" to "Bearer $it") } ?: emptyMap()
+                    )
+                    ModelFetchOutcome.Success(ModelListParsers.aimlApi(page, provider))
                 }
 
                 "Cohere" -> {
@@ -388,6 +398,32 @@ internal object ModelListParsers {
             )
         }
         return list
+    }
+
+    /**
+     * AI/ML API tags every entry with the API shape it serves. Only
+     * OpenAI chat-completions entries can answer the request
+     * [com.opendroid.ai.core.llm.providers.AimlApiProvider] sends; image, video,
+     * speech and Anthropic-messages entries share the same list.
+     */
+    fun aimlApi(json: JSONObject, provider: String): List<AIModel> {
+        val data = json.optJSONArray("data") ?: return emptyList()
+        val list = mutableListOf<AIModel>()
+        for (i in 0 until data.length()) {
+            val obj = data.optJSONObject(i) ?: continue
+            if (obj.optString("type") != AimlApiProtocol.CHAT_MODEL_TYPE) continue
+            val id = obj.optString("id").takeIf { it.isNotBlank() } ?: continue
+            val info = obj.optJSONObject("info")
+            list.add(
+                AIModel(
+                    id = id,
+                    displayName = info?.optString("name")?.takeIf { it.isNotBlank() } ?: formatModelName(id),
+                    provider = provider,
+                    contextWindow = info?.optInt("contextLength")?.takeIf { it > 0 }
+                )
+            )
+        }
+        return list.sortedBy { it.displayName }
     }
 
     fun openRouter(json: JSONObject, provider: String): List<AIModel> {

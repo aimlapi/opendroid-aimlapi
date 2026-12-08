@@ -181,6 +181,7 @@ OpenDroid supports **13 LLM providers** with automatic failover:
 | 🔴 **Cohere** | Command R+ | Cloud |
 | 🐙 **GitHub Copilot** | GPT-4.1, Claude via Copilot API | Cloud |
 | 🟩 **Opencode-Go** | Beam Free and other OpenCode Go models | Cloud |
+| 🧩 **AI/ML API** | OpenAI-compatible access to chat models from many vendors | Cloud |
 | 🏠 **Ollama** | Any local model (LLaMA, Phi, etc.) | Local |
 | 🔧 **Custom OpenAI** | Any OpenAI-compatible endpoint | Self-hosted |
 

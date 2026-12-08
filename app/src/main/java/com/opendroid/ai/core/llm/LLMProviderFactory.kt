@@ -38,6 +38,7 @@ class LLMProviderFactory @Inject constructor(
     private val deepSeekProvider: Provider<DeepSeekProvider>,
     private val copilotProvider: Provider<CopilotProvider>,
     private val opencodeGoProvider: Provider<OpencodeGoProvider>,
+    private val aimlApiProvider: Provider<AimlApiProvider>,
     private val customOpenAIProvider: Provider<CustomOpenAIProvider>,
     private val gemmaProvider: Provider<GemmaProvider>,
     private val liteRTLMProvider: Provider<LiteRTLMProvider>,
@@ -69,6 +70,7 @@ class LLMProviderFactory @Inject constructor(
             "DeepSeek" -> deepSeekProvider.get()
             "Copilot API" -> copilotProvider.get()
             "Opencode-Go" -> opencodeGoProvider.get()
+            "AI/ML API" -> aimlApiProvider.get()
             "Custom OpenAI Compatible" -> customOpenAIProvider.get()
             // Hybrid on-device: both old and new names map here
             "On-Device AI",

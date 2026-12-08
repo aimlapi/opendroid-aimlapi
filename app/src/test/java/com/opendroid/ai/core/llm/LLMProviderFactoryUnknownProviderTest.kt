@@ -148,6 +148,7 @@ class LLMProviderFactoryUnknownProviderTest {
             deepSeekProvider = unused("DeepSeek"),
             copilotProvider = unused("Copilot"),
             opencodeGoProvider = unused("Opencode-Go"),
+            aimlApiProvider = unused("AI/ML API"),
             customOpenAIProvider = unused("Custom"),
             gemmaProvider = unused("Gemma"),
             liteRTLMProvider = unused("LiteRT-LM"),

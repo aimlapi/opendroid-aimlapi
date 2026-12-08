@@ -67,6 +67,7 @@ class ProviderResponseParsingNetworkTest {
         TogetherAIProvider(client, settings),
         DeepSeekProvider(client, settings),
         OpenRouterProvider(client, settings),
+        AimlApiProvider(client, settings),
         CustomOpenAIProvider(client, settings)
     )
 

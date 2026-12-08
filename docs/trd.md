@@ -158,6 +158,7 @@ Standardized dynamic endpoints:
 * **Gemini:** `https://generativelanguage.googleapis.com/v1beta/models`
 * **OpenAI / OpenRouter / Groq / DeepSeek:** Dynamic discovery via `/v1/models`
 * **Opencode-Go:** Chat via `https://opencode.ai/inference/go/openai/v1/chat/completions`; model discovery via `https://opencode.ai/zen/go/v1/models`
+* **AI/ML API:** Chat via `https://api.aimlapi.com/v1/chat/completions`; model discovery via `https://api.aimlapi.com/v1/models`, keeping only entries with `type` `openai/chat-completions`
 * **Anthropic Claude:** `https://api.anthropic.com/v1/messages`
 * **Ollama (Local/Offline):** `${ollamaUrl}/api/tags`
 

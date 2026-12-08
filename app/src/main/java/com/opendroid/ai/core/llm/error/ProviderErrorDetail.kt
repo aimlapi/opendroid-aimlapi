@@ -53,6 +53,7 @@ class ProviderErrorDetail private constructor(
         OPENROUTER("OpenRouter"),
         TOGETHER_AI("Together AI"),
         OPENCODE_GO("Opencode-Go"),
+        AIMLAPI("AI/ML API"),
         CUSTOM_OPENAI("Custom OpenAI Compatible"),
         COPILOT("Copilot API"),
         OLLAMA("Ollama")

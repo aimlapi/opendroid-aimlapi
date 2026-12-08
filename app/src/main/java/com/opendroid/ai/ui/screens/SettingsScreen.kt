@@ -106,6 +106,7 @@ fun SettingsScreen(
         "DeepSeek",
         "Copilot API",
         "Opencode-Go",
+        "AI/ML API",
         "Custom OpenAI Compatible",
         "Ollama",
         "On-Device AI"

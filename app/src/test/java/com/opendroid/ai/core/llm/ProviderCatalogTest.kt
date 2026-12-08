@@ -13,7 +13,7 @@ class ProviderCatalogTest {
 
     @Test
     fun `catalog has one default for every stable provider`() {
-        assertEquals(16, ProviderCatalog.providers.size)
+        assertEquals(17, ProviderCatalog.providers.size)
         ProviderCatalog.providers.forEach { provider ->
             assertTrue(provider.displayName, ProviderCatalog.defaultModel(provider.displayName).isNotBlank())
         }
@@ -24,6 +24,13 @@ class ProviderCatalogTest {
         assertEquals("beam-free", ProviderCatalog.defaultModel("Opencode-Go"))
         assertTrue(ProviderCatalog.requiresApiKey("Opencode-Go"))
         assertTrue(!ProviderCatalog.isOnDevice("Opencode-Go"))
+    }
+
+    @Test
+    fun `ai ml api is a keyed cloud provider seeded with a chat model`() {
+        assertEquals("openai/gpt-4o-mini", ProviderCatalog.defaultModel("AI/ML API"))
+        assertTrue(ProviderCatalog.requiresApiKey("AI/ML API"))
+        assertTrue(!ProviderCatalog.isOnDevice("AI/ML API"))
     }
 
     @Test
